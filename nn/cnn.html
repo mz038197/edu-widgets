@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta name="source-artifact" content="https://claude.ai/artifact/DcmS4N9GV8ucLAKjzRz2PM"><meta name="source-artifact-version" content="1796017125-5b91"><meta name="source-artifact-sha256" content="7edbe3a9309fc0002e9a283c9178f2a844a51774cf4bb0c4f7374254aea8615e"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta name="source-artifact" content="https://claude.ai/artifact/DcmS4N9GV8ucLAKjzRz2PM"><meta name="source-artifact-version" content="1796125700-eb02"><meta name="source-artifact-sha256" content="d3b807f7c075afea637d78870b09c3d06b1ca3d8a3ccc81dec1b530b5bf93d70"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>卷積神經網路逐步拆解</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,6 +211,7 @@ canvas.hit{cursor:crosshair;touch-action:manipulation}
 .samples{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .modelbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.modelbox label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mchip{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--cell);max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mchip.mine{background:var(--att);color:var(--on-att)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:2px dashed var(--att);border-radius:10px;padding:30px 16px;background:var(--soft);cursor:pointer}.drop b{font-size:19px}.drop>span{font-size:15px;color:var(--muted)}.drop>span.btn{color:var(--on-att)}
 #msg{border-radius:8px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}#msg.ok{background:var(--soft)}#msg.err{background:color-mix(in srgb,var(--neg) 16%,var(--surface));border:1px solid var(--neg)}
 #msg button{border:0;background:none;font-size:18px;color:inherit;min-height:0;padding:0 4px}
 body.dropping #stage{outline:3px dashed var(--att);outline-offset:6px;border-radius:8px}
@@ -234,7 +235,7 @@ svg text.t{fill:var(--ink);font-weight:700;font-size:15px}svg text.s{font-size:1
     <span class="guess" id="guess"></span>
     <button class="btn" id="drawbtn" type="button">畫一個數字</button>
   </div>
-  <div class="modelbox"><span class="mchip" id="mchip">預設模型</span><label class="btn alt" for="wfile">載入你的模型</label><input id="wfile" type="file" accept=".json,application/json" hidden><button class="btn alt" id="resetmodel" type="button" hidden>換回預設</button></div>
+  <div class="modelbox"><span class="mchip" id="mchip">測試：尚未載入模型</span><label class="btn" for="wfile">載入你的模型</label><input id="wfile" type="file" accept=".json,application/json" hidden><button class="btn alt" id="resetmodel" type="button" hidden>清除</button></div>
   <button class="btn alt" id="toggle" type="button">收合目錄</button>
 </div></header>
 <div class="wrap shell" id="shell"><nav id="rail" aria-label="步驟"></nav><div style="min-width:0;display:flex;flex-direction:column;gap:12px"><div id="msg" role="status" hidden><span id="msgtext"></span><button type="button" id="msgx" aria-label="關閉訊息">✕</button></div><main id="stage"></main></div></div>
@@ -254,7 +255,7 @@ const SAMPLES=J.samples.map(img),HARD=J.hard.map(img);
 // 權重排列和 Keras 相同：Conv2D kernel (3,3,輸入,輸出)、Dense kernel (輸入,輸出)，攤平時通道在最後
 const DEFAULT={name:'預設模型',file:'',C:{},M:{},test:J.def.test,shift:J.def.shift,snaps:J.def.snaps};
 for(const k in J.def.cnn)DEFAULT.C[k]=f32(J.def.cnn[k]);for(const k in J.def.dense)DEFAULT.M[k]=f32(J.def.dense[k]);
-let MODEL=DEFAULT,C=DEFAULT.C,M=DEFAULT.M;
+let MODEL=DEFAULT,C=DEFAULT.C,M=DEFAULT.M,TESTM=null; // TESTM：學生的權重，只給最後「測試」那一步用；一開始是空的
 const SHAPES=[['cnn','conv1','W1','b1',[3,3,1,8]],['cnn','conv2','W2','b2',[3,3,8,16]],['cnn','output','W3','b3',[400,10]],['dense','hidden','W1','b1',[784,64]],['dense','output','W2','b2',[64,10]]];
 const shapeOf=a=>Array.isArray(a)?[a.length,...shapeOf(a[0])]:[];
 const NAMES={cnn:'卷積網路',dense:'全連接網路'};
@@ -274,7 +275,9 @@ function parseWeights(o){
   m.test=o.test_accuracy&&acc(o.test_accuracy.cnn)&&acc(o.test_accuracy.dense)?o.test_accuracy:null;
   const sh=o.shift_accuracy;m.shift=sh&&['cnn','dense'].every(k=>Array.isArray(sh[k])&&sh[k].length===7&&sh[k].every(acc))?sh:null;
   return m}
-function setModel(m){MODEL=m;C=m.C;M=m.M;OCC.clear();T=cnn(S.x);render(true)}
+// 講解的步驟一律用預設模型；只有「測試」那一步改用學生的權重
+function useModel(m){if(MODEL===m)return;MODEL=m;C=m.C;M=m.M;OCC.clear();T=cnn(S.x)}
+function setModel(m){TESTM=m;render(true)}
 
 /* ---------- 模型：每一步都真的計算。特徵圖是 {n, d:Float32Array} ---------- */
 const map=(n)=>({n,d:new Float32Array(n*n)});
@@ -401,6 +404,9 @@ function heatPic(h){const sp=Math.max(1e-6,...h.d),c=document.createElement('can
   for(let i=0;i<784;i++){const t=Math.max(0,h.d[i])/sp,a=Math.min(1,t*1.6),col=heatRGB(t),b=T.inp.d[i]*90;d.data.set([b*(1-a)+col[0]*a,b*(1-a)+col[1]*a,b*(1-a)+col[2]*a,255],i*4)}g.putImageData(d,0,0);
   return `<div class="pic"><div class="box"><img src="${c.toDataURL()}" alt="熱感圖：遮住哪裡機率下降最多" style="width:100%;aspect-ratio:1;image-rendering:pixelated;border:1px solid var(--line);border-radius:3px;display:block"></div><span>熱感圖：越亮越重要<br>（遮住後機率下降越多）</span><div style="display:flex;align-items:center;gap:6px;font-size:12px">低<i style="display:block;width:120px;height:10px;border-radius:2px;border:1px solid var(--line);background:linear-gradient(90deg,${HEAT.map(c=>`rgb(${c})`).join(',')})"></i>高</div></div>`}
 const hardGal=()=>`<div class="gal" style="--w:90px">${HARD.map((h2,i)=>{const p=cnn(h2.x).p;return `<button type="button" class="tile ${S.x===h2.x?'on':''}" data-hard="${i}">${cv({n:28,d:h2.x},{s:1,label:`正確 ${h2.y}<br>模型 ${argmax(p)}（${pct(p[argmax(p)])}）`})}</button>`}).join('')}</div>`;
+/* 測試頁：還沒載入模型時的畫面，以及載入後的模型卡 */
+const emptyTest=()=>`<div class="two">${panel('畫板',`<div id="ovpad"></div><div class="ctrl"><button class="btn alt" data-act="clear" type="button">清除</button></div>${sampleChips()}`)}${panel('模型的答案',`<label class="drop" for="wfile"><b>還沒有載入模型</b><span>把實驗本匯出的 <code>weights.json</code> 拖到這一頁，<br>或點這裡選檔案。</span><span class="btn">選擇權重檔</span></label><p class="cap">檔案只在你的瀏覽器裡讀取，不會上傳到任何地方。</p>`)}</div>`+panel('weights.json 從哪裡來',`<p class="cap" style="color:var(--ink)">打開課堂的「卷積神經網路」實驗本，訓練完之後執行最後一格「匯出權重」，就會產生 <code>weights.json</code>。載入後，這一步的每一層都改用你的權重計算。</p>`);
+const modelCard=()=>{TESTM.sc??=SAMPLES.filter(s=>argmax(cnn(s.x).p)==s.y).length;return panel('',`<div class="sdph"><span class="mchip mine">你的模型：${esc(TESTM.file)}</span><span class="cap">${TESTM.test?`實驗本測試正確率 ${pct(TESTM.test.cnn)}　·　`:''}本頁範例答對 ${TESTM.sc} / ${SAMPLES.length} 張</span><label class="btn alt" for="wfile" style="margin-left:auto">換一個檔案</label></div>`)};
 /* 彩色通道圖解 */
 const rgbURL=f=>{const c=document.createElement('canvas');c.width=c.height=28;const g=c.getContext('2d'),d=g.createImageData(28,28);for(let i=0;i<784;i++){const [r,gg,b]=f(i);d.data.set([r*255,gg*255,b*255,255],i*4)}g.putImageData(d,0,0);return c.toDataURL()};
 const im=(u,l)=>`<div class="pic" style="flex:0 1 120px"><img src="${u}" alt="${l.replace('<br>',' ')}" style="width:100%;aspect-ratio:1;image-rendering:pixelated;border:1px solid var(--line);border-radius:3px;display:block"><span>${l}</span></div>`;
@@ -469,10 +475,10 @@ const STEPS=[
   const sn=DEFAULT.snaps,i=S.snap??sn.length-1,c=sn[i],xs=sn.map(s=>s.it),top=Math.ceil(Math.max(...sn.map(s=>s.loss))),mine=MODEL!==DEFAULT;
   return panel('預設模型的訓練過程：拉動時間軸',`<label for="snap">第 <b>${c.it}</b> 次更新（共 ${sn[sn.length-1].it} 次）</label><input id="snap" type="range" min="0" max="${sn.length-1}" value="${i}" data-range="snap"><div class="stat"><div>測試正確率<b>${pct(c.acc)}</b></div><div>測試 loss<b>${c.loss.toFixed(3)}</b></div></div><div class="gal" style="--w:132px">${Array.from({length:8},(_,f)=>`<div class="pic">${kerGrid(c.k.slice(f*9,f*9+9))}<span>核 ${f}</span></div>`).join('')}</div>`,'預設模型用課堂實驗本的程式訓練：TensorFlow、Adam、學習率 0.001、批次 64、8 個 epoch。每次重新訓練，正確率和卷積核都會不一樣。')
    +(mine?panel(`你的模型最後學到的卷積核`,`<div class="gal" style="--w:132px">${Array.from({length:8},(_,f)=>`<div class="pic">${kerGrid(learned(f))}<span>核 ${f}</span></div>`).join('')}</div>`,'實驗本匯出的檔案只有訓練完的權重，沒有訓練過程，所以上面的時間軸是預設模型的。和預設模型比一比，第幾號核學到的東西通常不一樣。'):'')
-   +panel('測試正確率',lineChart([{c:'--att',name:'正確率',v:sn.map(s=>s.acc)}],{xs,fmt:v=>Math.round(v*100)+'%',xl:'更新次數',mark:c.it}))+panel('測試 loss（cross-entropy）',lineChart([{c:'--neg',name:'loss',v:sn.map(s=>s.loss)}],{xs,y1:top,fmt:v=>v.toFixed(1),xl:'更新次數',mark:c.it}))+panel('下一步',`<p class="cap">打開課堂的「卷積神經網路」實驗本，自己訓練一次。最後一段「匯出權重」會產生 <code>weights.json</code>，按上方「載入你的模型」選這個檔，這一頁就改用你的模型計算。做完之後，到<a href="https://road-test.fly.dev/">路考網站</a>接委託。</p>`)}},
+   +panel('測試正確率',lineChart([{c:'--att',name:'正確率',v:sn.map(s=>s.acc)}],{xs,fmt:v=>Math.round(v*100)+'%',xl:'更新次數',mark:c.it}))+panel('測試 loss（cross-entropy）',lineChart([{c:'--neg',name:'loss',v:sn.map(s=>s.loss)}],{xs,y1:top,fmt:v=>v.toFixed(1),xl:'更新次數',mark:c.it}))+panel('下一步',`<p class="cap">打開課堂的「卷積神經網路」實驗本，自己訓練一次。最後一段「匯出權重」會產生 <code>weights.json</code>，到最後一步「測試」，按上方「載入你的模型」選這個檔，就能用你的模型測試自己寫的字。做完之後，到<a href="https://road-test.fly.dev/">路考網站</a>接委託。</p>`)}},
 {id:'test',g:'四、自己測試',t:'測試',h:'寫一個數字，看模型怎麼判斷',why:'走完前面的步驟，現在自己出題。寫一個 0 到 9 的數字，或點範例。每一層都會用你的字重新計算。',r(){
   const p=S.pre;
-  return `<div class="two">${panel('畫板',`<div id="ovpad"></div><div class="ctrl"><button class="btn alt" data-act="clear" type="button">清除</button></div>${sampleChips()}`)}${panel('模型的答案',`<div id="ovans">${probs(T.p)}</div>`)}</div>`+(p?panel('模型實際看到的',`<div class="cols">${cv(p.raw,{s:1,label:'整理前：直接縮成 28×28'})}${cv(T.inp,{s:1,label:'整理後：模型看到這張'})}</div>`,'置中與縮放的細節在第 02 步。'):'')+panel('','<p class="cap" style="font-size:16px;color:var(--ink)">最上方的架構圖，就是你的字在每一層的樣子。點任一層，回到講那一層的步驟。</p>',`特徵圖中越白是正數越大，越黑是負數越大，中灰是 0。現在用的是「${esc(MODEL.name)}」：5,258 個參數${MODEL.test?`，測試正確率 ${pct(MODEL.test.cnn)}`:''}。每個數字都在你的瀏覽器裡即時算出。`)+panel('挑戰：模型會認錯的圖',hardGal(),'這 4 張來自測試集，是預設模型認錯的圖。下面的「模型」是目前這個模型的答案。點一張，回到前面的步驟找原因。')+think('你能寫出讓模型認錯的字嗎？','試試：把字寫得很小、筆畫斷開、加一條橫線，或寫一個不是數字的圖形。')}}
+  if(!TESTM)return emptyTest();return modelCard()+`<div class="two">${panel('畫板',`<div id="ovpad"></div><div class="ctrl"><button class="btn alt" data-act="clear" type="button">清除</button></div>${sampleChips()}`)}${panel('模型的答案',`<div id="ovans">${probs(T.p)}</div>`)}</div>`+(p?panel('模型實際看到的',`<div class="cols">${cv(p.raw,{s:1,label:'整理前：直接縮成 28×28'})}${cv(T.inp,{s:1,label:'整理後：模型看到這張'})}</div>`,'置中與縮放的細節在第 02 步。'):'')+panel('','<p class="cap" style="font-size:16px;color:var(--ink)">最上方的架構圖，就是你的字在每一層的樣子。點任一層，回到講那一層的步驟。</p>',`特徵圖中越白是正數越大，越黑是負數越大，中灰是 0。現在用的是「${esc(MODEL.name)}」：5,258 個參數${MODEL.test?`，測試正確率 ${pct(MODEL.test.cnn)}`:''}。每個數字都在你的瀏覽器裡即時算出。`)+panel('挑戰：模型會認錯的圖',hardGal(),'這 4 張來自測試集，是預設模型認錯的圖。下面的「模型」是目前這個模型的答案。點一張，回到前面的步驟找原因。')+think('你能寫出讓模型認錯的字嗎？','試試：把字寫得很小、筆畫斷開、加一條橫線，或寫一個不是數字的圖形。')}}
 ];
 
 /* ---------- 畫板與前處理 ---------- */
@@ -510,15 +516,15 @@ function readPad(){const p=preprocess();if(!p)return;setInput(p.x,null,p);render
 function rail(){let g='';$('rail').innerHTML=STEPS.map((s,i)=>{const h=s.g!==g?`<div class="group">${g=s.g}</div>`:'';return h+`<button type="button" class="navb ${i===S.i?'on':''}" data-nav="${i}" ${i===S.i?'aria-current="step"':''}><b>${String(i).padStart(2,'0')}</b><span>${s.t}</span></button>`}).join('');
   const on=$('rail').querySelector('.on');if(on&&getComputedStyle($('rail')).flexDirection==='row')$('rail').scrollLeft=on.offsetLeft-40}
 function render(keepOpen){
-  const s=STEPS[S.i],open=keepOpen?[...$('stage').querySelectorAll('details')].map(d=>d.open):[],focus=document.activeElement?.id;
-  Q=[];const body=s.r(),sg=Q.some(q=>q.signed)||body.includes('class="kg"'),nav=s.id==='overview'?'':archNav(s.id),html=nav+`<div><div class="eyebrow">STEP ${String(S.i).padStart(2,'0')} / ${STEPS.length-1}　${s.t}</div><h1>${s.h}</h1><p class="why">${s.why}</p>${sg?GL:''}</div>`+body;
+  const s=STEPS[S.i],_m=useModel(s.id==='test'&&TESTM?TESTM:DEFAULT),empty=s.id==='test'&&!TESTM,open=keepOpen?[...$('stage').querySelectorAll('details')].map(d=>d.open):[],focus=document.activeElement?.id;
+  Q=[];const body=s.r(),sg=Q.some(q=>q.signed)||body.includes('class="kg"'),nav=s.id==='overview'||empty?'':archNav(s.id),html=nav+`<div><div class="eyebrow">STEP ${String(S.i).padStart(2,'0')} / ${STEPS.length-1}　${s.t}</div><h1>${s.h}</h1><p class="why">${s.why}</p>${sg?GL:''}</div>`+body;
   $('stage').innerHTML=html;flush($('stage'));
   $('stage').querySelectorAll('details').forEach((d,i)=>d.open=!!open[i]);
   if($('ovpad'))$('ovpad').append(pad);else $('drawerpad').append(pad);
   if(focus&&focus!=='pad')$(focus)?.focus({preventScroll:true});
-  paint($('thumb'),T.inp,1,false);const k=argmax(T.p);$('guess').innerHTML=`模型猜<b>${k}</b>${pct(T.p[k])}`;
+  paint($('thumb'),T.inp,1,false);const k=argmax(T.p);$('guess').innerHTML=empty?'<span class="cap">還沒載入模型</span>':`模型猜<b>${k}</b>${pct(T.p[k])}`;
   
-  const mine=MODEL!==DEFAULT;$('mchip').textContent=mine?'你的模型：'+MODEL.file:'預設模型';$('mchip').title=$('mchip').textContent;$('mchip').classList.toggle('mine',mine);$('resetmodel').hidden=!mine;
+  const mine=!!TESTM;$('mchip').textContent=mine?'測試：'+TESTM.file:'測試：尚未載入模型';$('mchip').title=$('mchip').textContent;$('mchip').classList.toggle('mine',mine);$('resetmodel').hidden=!mine;
   $('bar').style.width=S.i/(STEPS.length-1)*100+'%';$('count').textContent=`${S.i} / ${STEPS.length-1}`;$('prev').disabled=S.i===0;$('next').disabled=S.i===STEPS.length-1}
 function go(i,push=true){stop();S.i=Math.max(0,Math.min(STEPS.length-1,i));if(push)try{history.replaceState(null,'','#'+STEPS[S.i].id)}catch(e){}rail();render();window.scrollTo(0,0)}
 const drawer=on=>{$('drawer').hidden=!on;if(on)$('drawerpad').append(pad);else render(true)};
@@ -564,12 +570,13 @@ async function loadFile(file){
     const m=parseWeights(o);
     setModel({...m,name:'你的模型',file:file.name,snaps:null});
     const t=m.test?`測試正確率：卷積 ${pct(m.test.cnn)}，全連接 ${pct(m.test.dense)}。`:'';
-    say(`已改用你的模型（${file.name}）。${t}每一步都改用你的權重計算。`,'ok');
+    say(`已載入你的模型（${file.name}）。${t}「測試」這一步改用你的權重計算。`,'ok');
+    go(STEPS.findIndex(s=>s.id==='test'));
   }catch(err){say('沒有載入：'+err.message,'err')}
   $('wfile').value='';
 }
 $('wfile').addEventListener('change',e=>loadFile(e.target.files[0]));
-$('resetmodel').onclick=()=>{setModel(DEFAULT);say('已換回預設模型。','ok')};
+$('resetmodel').onclick=()=>{setModel(null);say('已清除你的模型，測試頁回到空白。','ok')};
 $('msgx').onclick=()=>{$('msg').hidden=true};
 // 也可以把檔案拖進頁面
 const hasFile=e=>[...(e.dataTransfer?.types||[])].includes('Files');
