@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta name="source-artifact" content="https://claude.ai/artifact/DcmS4N9GV8ucLAKjzRz2PM"><meta name="source-artifact-version" content="1796125700-eb02"><meta name="source-artifact-sha256" content="d3b807f7c075afea637d78870b09c3d06b1ca3d8a3ccc81dec1b530b5bf93d70"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta name="source-artifact" content="https://claude.ai/artifact/DcmS4N9GV8ucLAKjzRz2PM"><meta name="source-artifact-version" content="1796127157-593d"><meta name="source-artifact-sha256" content="a2d94def962b12c8821285c89f8953a7f4cdb15ff7229d955549041f63d96ab7"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>卷積神經網路逐步拆解</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,9 +209,17 @@ canvas.hit{cursor:crosshair;touch-action:manipulation}
 .bar{cursor:default}button.bar{cursor:pointer}
 .btn,.chip{min-height:34px}
 .samples{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.modelbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.modelbox label.btn{display:inline-flex;align-items:center;cursor:pointer}
+.modelbox[hidden]+#toggle{margin-left:auto}
+.modelbox{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.modelbox label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .mchip{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--cell);max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mchip.mine{background:var(--att);color:var(--on-att)}
 .drop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:2px dashed var(--att);border-radius:10px;padding:30px 16px;background:var(--soft);cursor:pointer}.drop b{font-size:19px}.drop>span{font-size:15px;color:var(--muted)}.drop>span.btn{color:var(--on-att)}
+.m2g{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}.m2in{flex:0 1 280px}.m2ar{color:var(--muted);font-size:26px;flex:none}
+.m2col{display:flex;flex-direction:column;gap:8px;flex:0 1 360px;min-width:0}.m2h{display:flex;flex-direction:column;font-size:16px;border-left:3px solid #7fc96b;padding-left:10px;margin-bottom:2px}.m2h span{font-size:13px;color:var(--muted)}
+.m2r{display:flex;align-items:center;gap:10px}.m2k{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted);flex:none}.m2map{position:relative;width:96px;flex:none}
+.m2pa{display:flex;flex-direction:column;align-items:center;gap:2px}.m2pa small{font-size:12px;line-height:1.3;text-align:center}.m2pc{flex:0 1 200px}
+.m2hide{position:absolute;background:repeating-linear-gradient(45deg,var(--cell),var(--cell) 3px,var(--surface) 3px,var(--surface) 6px)}
+.m2dots{display:flex;align-items:center;gap:14px;font-size:26px;line-height:1;color:var(--muted);padding-left:22px}.m2dots small{font-size:13px;line-height:1.4}
+.m2stack.anim .sh{animation:m2in .45s ease-out both}.m2stack.anim .m2c{animation:m2fade .4s .9s both}@keyframes m2in{from{opacity:0;transform:translate(-40px,40px)}}@keyframes m2fade{from{opacity:0}}
 #msg{border-radius:8px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}#msg.ok{background:var(--soft)}#msg.err{background:color-mix(in srgb,var(--neg) 16%,var(--surface));border:1px solid var(--neg)}
 #msg button{border:0;background:none;font-size:18px;color:inherit;min-height:0;padding:0 4px}
 body.dropping #stage{outline:3px dashed var(--att);outline-offset:6px;border-radius:8px}
@@ -230,7 +238,7 @@ svg text.t{fill:var(--ink);font-weight:700;font-size:15px}svg text.s{font-size:1
 
 <header class="top"><div class="wrap">
   <button type="button" class="brand" data-nav="0" style="border:0;background:none;padding:0;cursor:pointer" title="回到架構圖">卷積神經網路逐步拆解</button>
-  <div class="inputline">
+  <div class="inputline" hidden>
     <button class="thumb" id="thumbbtn" type="button" aria-label="打開畫板"><canvas class="px" id="thumb" width="28" height="28"></canvas></button>
     <span class="guess" id="guess"></span>
     <button class="btn" id="drawbtn" type="button">畫一個數字</button>
@@ -374,7 +382,7 @@ const ARCH=[['pixels','輸入','28×28×1',28,1,0,'--muted'],['conv','卷積 1',
 function archSVG(o={}){
   const hl=o.hl,cp=!!o.compact,on=j=>!hl||hl==='all'||hl.includes(j),maps=[()=>[T.inp,false],()=>[T.a[S.f],true],()=>[T.r1[S.f],true],()=>[T.p1[S.f],true],()=>[T.r2[S.f2],true],()=>[T.p2[S.f2],true]];
   const k=5,gap=70,cy=142,H=cp?300:318,pos=[];let x=16,s='',prevR=0;
-  ARCH.forEach(([id,n,sz,h,c,p,col],j)=>{let w,b='',vis;
+  ARCH.forEach(([id,n,sz,h,c,p,col],j)=>{let w,b='',vis;const w0=c?h*k+((c>8?12:c)-1)*(c>8?3:4):64,ov=Math.max(0,([...n].reduce((a,ch)=>a+(ch.charCodeAt(0)<256?.68:1),0)*(cp?22:15)+18-w0-16)/2);x+=ov;
     if(c){const side=h*k,m=c>8?12:c,off=c>8?3:4;w=side+(m-1)*off;const top=cy-(side+(m-1)*off)/2;
       for(let i=m-1;i>=0;i--){b+=`<rect x="${x+i*off}" y="${top+(m-1-i)*off}" width="${side}" height="${side}" fill="var(--surface)" stroke="var(${col})" stroke-width="1.5"/>`}
       {const [mm,sg]=maps[j](),fy=top+(m-1)*off;b+=`<image href="${imgURL(mm,sg)}" x="${x}" y="${fy}" width="${side}" height="${side}" preserveAspectRatio="none" style="image-rendering:pixelated"/><rect x="${x}" y="${fy}" width="${side}" height="${side}" fill="none" stroke="var(${col})" stroke-width="1.5"/>`}
@@ -382,10 +390,10 @@ function archSVG(o={}){
     }else{const hh=h===400?200:80,yy=cy-hh/2,cells=h===400?20:10,ch=hh/cells,vx=x+23;w=64;vis=[vx,vx+18];
       for(let i=0;i<cells;i++){b+=`<rect x="${vx}" y="${yy+i*ch}" width="18" height="${ch}" fill="var(--surface)" stroke="var(${col})" stroke-width="1"/>`;if(id==='softmax')b+=`<rect x="${vx}" y="${yy+i*ch}" width="18" height="${ch}" fill="var(--att)" fill-opacity="${T.p[i].toFixed(3)}"/>`}}
     if(j)s+=`<line x1="${prevR+8}" x2="${vis[0]-8}" y1="${cy}" y2="${cy}" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ah)"/>`;prevR=vis[1];
-    pos.push([x,w]);const cx=x+w/2,fz=cp?[22,18]:[15,12.5];
-    s+=`<g class="ab${hl?(on(j)?' on':' dim'):''}" data-go="${id}" tabindex="0" role="button" aria-label="${n}，${sz}，跳到這一步"><rect class="hit" x="${x-8}" y="40" width="${w+16}" height="${H-44}" rx="6"/>${b}<text class="t" x="${cx}" y="262" text-anchor="middle" style="font-size:${fz[0]}px">${n}</text><text class="s" x="${cx}" y="${cp?288:282}" text-anchor="middle" style="font-size:${fz[1]}px">${sz}</text>${cp?'':`<text class="s" x="${cx}" y="300" text-anchor="middle">${p?'參數 '+p.toLocaleString():'無參數'}</text>`}</g>`;
-    x+=w+gap});
-  const W=x-gap+8,band=(a,z,t)=>{const x0=pos[a][0]-8,x1=pos[z][0]+pos[z][1]+8;return `<rect x="${x0}" y="6" width="${x1-x0}" height="24" rx="5" fill="var(--soft)"/><text class="band" x="${(x0+x1)/2}" y="23" text-anchor="middle" style="font-size:${cp?18:13}px">${t}</text>`};
+    pos.push([x,w]);const cx=x+w/2,fz=cp?[22,18]:[15,12.5],hw=w+16+2*ov;
+    s+=`<g class="ab${hl?(on(j)?' on':' dim'):''}" data-go="${id}" tabindex="0" role="button" aria-label="${n}，${sz}，跳到這一步"><rect class="hit" x="${cx-hw/2}" y="40" width="${hw}" height="${H-44}" rx="6"/>${b}<text class="t" x="${cx}" y="262" text-anchor="middle" style="font-size:${fz[0]}px">${n}</text><text class="s" x="${cx}" y="${cp?288:282}" text-anchor="middle" style="font-size:${fz[1]}px">${sz}</text>${cp?'':`<text class="s" x="${cx}" y="300" text-anchor="middle">${p?'參數 '+p.toLocaleString():'無參數'}</text>`}</g>`;
+    x+=w+gap+ov});
+  const W=x-gap+24,band=(a,z,t)=>{const x0=pos[a][0]-8,x1=pos[z][0]+pos[z][1]+8;return `<rect x="${x0}" y="6" width="${x1-x0}" height="24" rx="5" fill="var(--soft)"/><text class="band" x="${(x0+x1)/2}" y="23" text-anchor="middle" style="font-size:${cp?18:13}px">${t}</text>`};
   return `<svg viewBox="0 0 ${W} ${H}" style="${cp?'width:100%;height:190px':'width:100%;min-width:760px'};display:block" role="group" aria-label="卷積神經網路架構圖"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs>${band(0,0,'一、圖片變數字')}${band(1,5,'二、卷積區塊')}${band(6,8,'三、做出判斷')}${s}</svg>`}
 /* 多通道卷積圖解：13×13×8 → 核 3×3×8 → 11×11 */
 function multiPanel(){
@@ -397,6 +405,36 @@ function multiPanel(){
   const out=(T.b||T.r2)[f],v=out.d[y*11+x];
   const cube=`<div class="pic" style="flex:0 1 300px"><svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="輸入 13×13×8，綠色的核 3×3×8 停在第 ${y} 列第 ${x} 欄">${s}</svg><span><b style="color:${Y}">輸入 13×13×8</b><br>Max Pooling 之後的 8 張圖疊在一起（最前面是第 0 張）<br><b style="color:${G}">綠色方塊：核 ${f}，3×3×8</b></span></div>`;
   return panel('一個核同時看 8 張圖',`<div class="cols" style="align-items:center">${cube}<span class="big" style="color:var(--muted)">→</span>${cv(out,{signed:true,hit:'m2',marks:[[y,x,1]],label:`<b style="color:var(--att)">核 ${f} 的輸出 11×11</b><br>點任一格，核就移到對應位置`})}</div><div class="ctrl"><button type="button" class="btn" data-act="play2">${timer?'暫停':'播放滑動'}</button><span>換一個核：點下面 16 張特徵圖的任一張</span></div><div class="eq">核 ${f} 停在第 ${y} 列、第 ${x} 欄：一次看 3×3×8 ＝ 72 個數，各乘上權重後全部加總，再加偏差 ${fx(C.b2[f])}<br>→ 只得到輸出的一格 ＝ <b>${fx(v)}</b></div>`,'一個核得到一張圖；16 個核得到 16 張，疊起來就是 11×11×16。參數：(3×3×8＋1)×16 ＝ 1,168，和架構圖上「卷積 2」的數字一樣。')}
+/* 第二層卷積示意：16 個核同時滑過，最後疊成 11×11×16（只畫核 0、1、15 當代表） */
+const M2Y='#d9c23c',M2G='#7fc96b',M2P=(a,b)=>a+','+b;
+function m2next(){const i=S.m2[0]*11+S.m2[1]+1;if(i>120){stop();S.m2st=true;S.m2anim=true}else S.m2=[Math.floor(i/11),i%11]}
+const m2prism=(w=34,d=18)=>{const x=4,y=4+d,W=w+d+8,P=M2P;return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" aria-hidden="true"><polygon points="${P(x,y)} ${P(x+d,y-d)} ${P(x+w+d,y-d)} ${P(x+w,y)}" fill="${M2G}" fill-opacity=".45" stroke="${M2G}" stroke-width="1.5"/><polygon points="${P(x+w,y)} ${P(x+w+d,y-d)} ${P(x+w+d,y+w-d)} ${P(x+w,y+w)}" fill="${M2G}" fill-opacity=".3" stroke="${M2G}" stroke-width="1.5"/><rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${M2G}" fill-opacity=".55" stroke="${M2G}" stroke-width="2"/></svg>`};
+function m2map(m,s,k,y,x){const id=Q.length;Q.push({m,s,signed:true});const c=v=>v/11*100+'%';
+  const hide=k<120?`<span class="m2hide" style="top:${c(y)};left:${c(x+1)};height:${c(1)};right:0"></span><span class="m2hide" style="top:${c(y+1)};left:0;right:0;bottom:0"></span>`:'';
+  return `<div class="m2map"><canvas class="px hit" data-q="${id}" width="11" height="11" data-hit="m2" data-n="11" role="img" aria-label="輸出 11×11，點一格移動視窗"></canvas>${hide}<span class="mark" style="top:${c(y)};left:${c(x)};height:${c(1)};width:${c(1)}"></span></div>`}
+function m2pool(){const su=10,n=16,so=5,SD=(n-1)*so,sL=5*su,sx=10,t0=10,SW=sx+sL+SD+10;let g='';
+  for(let i=n-1;i>=0;i--){const X=sx+i*so,Y=t0+(n-1-i)*so;g+=`<g class="sh" style="animation-delay:${1100+(n-1-i)*35}ms"><rect x="${X}" y="${Y}" width="${sL}" height="${sL}" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/>${i===0?`<image href="${imgURL(T.p2[0],true)}" x="${X}" y="${Y}" width="${sL}" height="${sL}" preserveAspectRatio="none" style="image-rendering:pixelated"/><rect x="${X}" y="${Y}" width="${sL}" height="${sL}" fill="none" stroke="var(--muted)" stroke-width="2"/>`:''}</g>`}
+  return `<svg viewBox="0 0 ${SW} ${SW}" style="width:100%;max-width:150px;display:block" role="img" aria-label="ReLU 和 Max Pooling 之後 5×5×16">${g}</svg>`}
+function multiPanel2(){
+  S.m2=S.m2||[5,5];const [y,x]=S.m2,k=y*11+x,st=!!S.m2st,anim=S.m2anim,P=M2P;S.m2anim=false;
+  const u=14,m=8,o=7,D=(m-1)*o,fx0=12,top=14,fy=top+D,L=13*u,W=fx0+L+D+12,H=top+L+D+12;
+  let s='';for(let i=m-1;i>=0;i--)s+=`<rect x="${fx0+i*o}" y="${top+(m-1-i)*o}" width="${L}" height="${L}" fill="var(--surface)" stroke="${M2Y}" stroke-width="1.4"/>`;
+  s+=`<image href="${imgURL(T.p1[0],true)}" x="${fx0}" y="${fy}" width="${L}" height="${L}" preserveAspectRatio="none" style="image-rendering:pixelated" opacity=".85"/><rect x="${fx0}" y="${fy}" width="${L}" height="${L}" fill="none" stroke="${M2Y}" stroke-width="2"/>`;
+  if(!st){const kx=fx0+x*u,ky=fy+y*u,k3=3*u;s+=`<polygon points="${P(kx,ky)} ${P(kx+D,ky-D)} ${P(kx+k3+D,ky-D)} ${P(kx+k3,ky)}" fill="${M2G}" fill-opacity=".35" stroke="${M2G}" stroke-width="1.5"/><polygon points="${P(kx+k3,ky)} ${P(kx+k3+D,ky-D)} ${P(kx+k3+D,ky+k3-D)} ${P(kx+k3,ky+k3)}" fill="${M2G}" fill-opacity=".25" stroke="${M2G}" stroke-width="1.5"/><rect x="${kx}" y="${ky}" width="${k3}" height="${k3}" fill="${M2G}" fill-opacity=".3" stroke="${M2G}" stroke-width="2"/>`}
+  const cube=`<div class="pic m2in"><svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="輸入 13×13×8">${s}</svg><span><b style="color:${M2Y}">輸入 13×13×8</b>${st?'':`<br><b style="color:${M2G}">綠色視窗 3×3×8</b>，第 ${y} 列第 ${x} 欄`}</span></div>`;
+  const sc=maxAbs(...T.b);let right;
+  if(!st){
+    const row=i=>`<div class="m2r"><div class="m2k">${m2prism()}<small>核 ${i}</small></div><span class="m2ar">→</span>${m2map(T.b[i],sc,k,y,x)}<span class="pm">${fx(T.b[i].d[k])}</span></div>`;
+    right=`<div class="m2col"><div class="m2h"><b>16 個核，每個 3×3×8</b><span>每個核各自算出 1 張 11×11</span></div>${row(0)}${row(1)}<div class="m2dots">⋮<small>核 2 到核 14，還有 13 個，<br>做的事完全一樣</small></div>${row(15)}</div>`;
+  }else{
+    const su=10,n=16,so=5,SD=(n-1)*so,sL=11*su,sx=10,t0=10,sfy=t0+SD,SW=sx+sL+SD+10,SH=t0+sL+SD+10;
+    let g='';for(let i=n-1;i>=0;i--){const X=sx+i*so,Y=t0+(n-1-i)*so;g+=`<g class="sh" style="animation-delay:${(n-1-i)*45}ms"><rect x="${X}" y="${Y}" width="${sL}" height="${sL}" fill="var(--surface)" stroke="var(--att)" stroke-width="1.2"/>${i===0?`<image href="${imgURL(T.b[0],true)}" x="${X}" y="${Y}" width="${sL}" height="${sL}" preserveAspectRatio="none" style="image-rendering:pixelated"/><rect x="${X}" y="${Y}" width="${sL}" height="${sL}" fill="none" stroke="var(--att)" stroke-width="2"/>`:''}</g>`}
+    const cx=sx+x*su,cy=sfy+y*su,col=`<g class="m2c"><polygon points="${P(cx,cy)} ${P(cx+SD,cy-SD)} ${P(cx+su+SD,cy-SD)} ${P(cx+su,cy)}" fill="${M2G}" fill-opacity=".55" stroke="${M2G}" stroke-width="1.5"/><polygon points="${P(cx+su,cy)} ${P(cx+su+SD,cy-SD)} ${P(cx+su+SD,cy+su-SD)} ${P(cx+su,cy+su)}" fill="${M2G}" fill-opacity=".4" stroke="${M2G}" stroke-width="1.5"/><rect x="${cx}" y="${cy}" width="${su}" height="${su}" fill="${M2G}" stroke="${M2G}" stroke-width="1.5"/></g>`;
+    right=`<div class="m2col"><div class="m2h"><b>16 張疊起來：11×11×16</b><span>最前面是核 0 的圖，後面依序是核 1 到核 15</span></div><div class="m2stack ${anim?'anim':''}"><svg viewBox="0 0 ${SW} ${SH}" style="width:100%;max-width:250px;display:block" role="img" aria-label="16 張 11×11 疊成 11×11×16">${g}${col}</svg></div></div><div class="m2ar m2pa">→<small>ReLU<br>Max Pooling</small></div><div class="m2col m2pc"><div class="m2h"><b>變成 5×5×16</b><span>負數變 0，每 2×2 留最大的一個；<br>還是 16 片</span></div><div class="m2stack ${anim?'anim':''}">${m2pool()}</div></div>`;
+  }
+  const ctrl=`<div class="ctrl"><button type="button" class="btn" data-act="play2">${timer?'暫停':st?'重新播放':'播放'}</button><button type="button" class="btn alt" data-act="step2">移一格</button>${st?'<button type="button" class="btn alt" data-act="reset2">攤開重來</button>':'<button type="button" class="btn alt" data-act="stack2">直接疊起來</button>'}${st?'':'<span>點右邊任一張圖的格子，視窗就跳到那裡</span>'}</div>`;
+  const eq=st?`16 張 11×11 疊在一起 ＝ <b>11×11×16</b>。<br>綠色那一根貫穿 16 片（第 ${y} 列、第 ${x} 欄），就是同一個視窗交給 16 個核算出的 16 個數。`:`同一個 3×3×8 視窗（第 ${y} 列、第 ${x} 欄），同時交給 16 個核。<br>每個核把 72 個數各乘上自己的權重、加總，再加偏差，得到 1 個數：核 0 → ${fx(T.b[0].d[k])}，核 1 → ${fx(T.b[1].d[k])}，…，核 15 → ${fx(T.b[15].d[k])}<br>→ 16 張圖都在這一格填上數字。`;
+  return panel('16 個核同時滑過，算完疊在一起',`<div class="m2g">${cube}<span class="m2ar">→</span>${right}</div>${ctrl}<div class="eq">${eq}</div>`,'參數：16 個核 × (3×3×8＋1) ＝ 1,168，和架構圖上「卷積 2」的數字一樣。疊好的 11×11×16 經過 ReLU 和 Max Pooling，變成 5×5×16。')}
 /* 熱感圖：黑→紫→紅→橙→黃→白，疊在淡淡的輸入上 */
 const HEAT=[[0,0,0],[70,12,110],[190,35,45],[245,125,20],[255,220,60],[255,255,235]];
 const heatRGB=t=>{const p=Math.min(1,Math.max(0,t))*(HEAT.length-1),i=Math.min(HEAT.length-2,Math.floor(p)),f=p-i;return HEAT[i].map((a,k)=>a+(HEAT[i+1][k]-a)*f)};
@@ -416,7 +454,7 @@ const OCC=new Map();
 /* ---------- 13 個步驟 ---------- */
 const STEPS=[
 {id:'overview',g:'開始',t:'全貌',h:'整個網路的地圖',why:'這個網路把一張 28×28 的圖，一層一層變成 10 個機率。先看整張地圖；接下來 12 步逐層拆開；最後一步你可以自己寫字測試。',r(){
-  return panel('從左到右（點任一層，跳到那一步）',`<div class="scroll">${archSVG()}</div><div class="eq">尺寸變化：28×28×1 → 26×26×8 → 13×13×8 → 11×11×16 → 5×5×16 → 400 → 10</div>`,'方塊高度代表圖的邊長，疊的片數代表通道數（16 個通道畫成 12 片）。藍框是卷積，綠框是 ReLU，灰框是 Max Pooling（最大池化），橘框是全連接。Softmax 那一欄的深淺，是目前這張圖的 10 個機率。')+archTable()+panel('怎麼走',`<p class="cap">前面 12 步都跟著輸入那張圖往下走：先看像素，再看卷積、ReLU、Max Pooling 怎麼把它變小變厚，最後看 400 個特徵怎麼投票。想換一張圖，按上方的「畫一個數字」。</p><div class="ctrl"><button class="btn" type="button" data-nav="1">從像素開始 →</button><button class="btn alt" type="button" data-nav="${STEPS.length-1}">直接去測試</button></div>`)}},
+  return panel('從左到右（點任一層，跳到那一步）',`<div class="scroll">${archSVG()}</div>`)+archTable()+panel('怎麼走',`<p class="cap">前面 12 步都跟著輸入那張圖往下走：先看像素，再看卷積、ReLU、Max Pooling 怎麼把它變小變厚，最後看 400 個特徵怎麼投票。想換一張圖，到最後一步「測試」自己寫一個。</p><div class="ctrl"><button class="btn" type="button" data-nav="1">從像素開始 →</button><button class="btn alt" type="button" data-nav="${STEPS.length-1}">直接去測試</button></div>`)}},
 {id:'pixels',g:'一、圖片變數字',t:'像素',h:'電腦看到的是 784 個數字',why:'一張灰階圖是 28×28 的方格。每一格是 0 到 1 的數：背景是 0，畫成黑色；筆畫最濃的地方是 1，畫成白色。MNIST 就是黑底白字。',r(){
   const [r,c]=S.hov||[14,14],v=S.x[r*28+c],ws=[];for(let y=r-3;y<=r+3;y++){let row='';for(let x=c-3;x<=c+3;x++){const inside=x>=0&&y>=0&&x<28&&y<28,q=inside?S.x[y*28+x]:null;row+=`<td style="background:${inside?`rgb(${rgb(q,1)})`:'transparent'};color:${q>.5?'#15242f':'#fff'};${y===r&&x===c?'outline:3px solid var(--att)':''}">${inside?Math.round(q*255):''}</td>`}ws.push(`<tr>${row}</tr>`)}
   return panel('點圖上的任一格',`<div class="cols">${cv(T.inp,{s:1,hit:'hov',marks:[[r-3,c-3,7]],label:'整張圖（28×28）'})}<div class="pic" style="flex:1 1 280px;max-width:420px"><div class="scroll" style="width:100%"><table style="margin:auto">${ws.join('')}</table></div><span>框起來的 7×7 區域，原始值 0 到 255</span></div></div><div class="eq">第 ${r} 列第 ${c} 欄：${Math.round(v*255)} ÷ 255 ＝ <b>${fx(v,3)}</b></div>`,'除以 255，讓所有輸入落在 0 到 1。課堂實驗本用同樣的做法。')+`<details class="q"><summary>想一想　彩色照片的輸入有幾個數？</summary><p>彩色圖有紅、綠、藍 3 個通道。28×28 的彩色圖是 28×28×3 ＝ 2,352 個數。</p>${colorDemo()}</details>`}},
@@ -424,7 +462,7 @@ const STEPS=[
   const mine=!!S.pre,d0=mine?null:demoPre();
   const p=S.pre;
   const P=p||d0,[cy,cx]=P.com,[dy,dx]=P.d,[,,bh,bw]=P.box,[,,fh,fw]=P.fbox,f1=v=>v.toFixed(1),row=(img,txt)=>`<div class="wrow"><div>${img}</div><div class="warr">${txt}</div></div>`;
-  const note=mine?'':`<div class="think" style="margin-top:0">你還沒有寫字，所以這裡用範例「${S.y}」示範：故意把它縮小、放在左上角，像隨手寫在畫板角落一樣。<div class="ctrl" style="margin-top:8px"><button class="btn" data-act="open" type="button">自己寫一個</button></div></div>`;
+  const note='';
   return note+panel('四個步驟',`<div class="eq">畫板 280×280 → ① 找筆畫範圍 → ② 長邊縮到 20 格，放進 28×28 → ③ 算墨的重心 → ④ 重心移到正中央</div>`
    +row(cv(P.raw,{s:1,marks:[P.box],label:'① 畫板（縮小顯示）'}),`<b>① 找出筆畫的範圍。</b>把所有有墨的格子框起來，得到最小的長方形。這個框寬 ${f1(bw)} 格、高 ${f1(bh)} 格（以 28×28 計）。框外的空白之後會丟掉。`)
    +row(cv(P.fit,{s:1,marks:[P.fbox],label:'② 裁切、縮放'}),`<b>② 把框裡的字縮放到長邊 20 格。</b>這個字的長邊是${bw>=bh?'寬':'高'}，變成 20 格；短邊照同樣比例變成 ${f1(Math.min(fw,fh))} 格，所以形狀不會變扁或變長。縮好後先放在 28×28 的中間，四周留白。`)
@@ -458,7 +496,7 @@ const STEPS=[
   return pipeline('pool')+panel('點任一張圖的格子',`<div class="ctrl"><span>第幾個核</span>${chips('f',[0,1,2,3,4,5,6,7].map(i=>[i,i]),f)}</div><div class="cols">${cv(a,{s,signed:true,hit:'pin',marks:[[2*y,2*x,2]],label:'Max Pooling 之前 26×26'})}${cv(p,{s,signed:true,hit:'pout',marks:[[y,x,1]],label:'Max Pooling 之後 13×13'})}</div><div class="eq">max(${v.map(q=>fx(q)).join(', ')}) ＝ <b>${fx(Math.max(...v))}</b></div>`)+panel('把字往右推 1 格，數值改變多少？',`<div class="cols">${cv(sp,{s,signed:true,label:'推 1 格後，Max Pooling 的結果'})}${cv(p,{s,signed:true,label:'原本 Max Pooling 的結果'})}</div>${bar('之前 26×26',diff(a,sh),1.5,{txt:pct(diff(a,sh))})}${bar('之後 13×13',diff(p,sp),1.5,{txt:pct(diff(p,sp))})}`,'長條是「兩張圖的差，占原圖數值總量」的比例。比例越小，表示越不受位移影響。')}},
 {id:'conv2',g:'二、卷積區塊',t:'第二層卷積',h:'第二層看的是「特徵的組合」，範圍也更大',why:'第二層的每個核同時看 8 張圖，所以一個核有 3×3×8 個權重。16 個核得到 11×11×16，Max Pooling 之後是 5×5×16。',r(){
   const f=S.f2,[y,x]=S.c2,s=maxAbs(...T.p2);
-  return pipeline('conv2')+multiPanel()+panel('16 張特徵圖（Max Pooling 之後 5×5）',`<div class="gal" style="--w:76px">${T.p2.map((m,i)=>`<button type="button" class="tile ${i===f?'on':''}" data-k="f2" data-v="${i}">${cv(m,{s,signed:true,label:'核 '+i})}</button>`).join('')}</div>`)+panel('一格看到原圖的哪一塊？',`<div class="cols">${cv(T.p2[f],{s,signed:true,hit:'c2',marks:[[y,x,1]],label:`核 ${f} 的 5×5 圖（點一格）`})}${cv(T.inp,{s:1,marks:[[4*y,4*x,10]],label:'對應的 10×10 區域'})}</div><div class="eq">這一格的值 ＝ <b>${fx(T.p2[f].d[y*5+x])}</b></div>`,'第一層的一格只看 3×3 像素。第二層經過 Max Pooling 之後，一格看 10×10 像素。這塊範圍叫做感受野。')}},
+  return pipeline('conv2')+multiPanel2()}},
 {id:'dense',g:'三、做出判斷',t:'攤平與全連接',h:'400 個特徵投票，每個數字得到一個分數',why:'把 5×5×16 攤平成 400 個數。每個數字都有自己的 400 個權重：特徵乘權重，加總，再加偏差。',r(){
   const k=S.cls??argmax(T.p),con=Array.from({length:16},(_,f)=>({n:5,d:Float32Array.from({length:25},(_,i)=>T.p2[f].d[i]*C.W3[(i*16+f)*10+k])})),s=maxAbs(...con),sum=con.map(m=>m.d.reduce((a,b)=>a+b,0));
   return pipeline('dense')+panel('攤平後的 400 個數',`<div style="display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:1px">${[...T.flat].map(v=>`<i style="height:12px;background:rgb(${rgb(v,maxAbs(T.flat),true)})"></i>`).join('')}</div>`,'每一格是一個特徵值。全部是 ReLU 之後的值，所以沒有負數。')+panel(`數字 ${k} 的分數從哪裡來`,`<div class="ctrl"><span>看哪個數字</span>${chips('cls',[0,1,2,3,4,5,6,7,8,9].map(i=>[i,i]),k)}</div><div class="gal" style="--w:70px">${con.map((m,f)=>cv(m,{s,signed:true,label:`核 ${f}<br>${fx(sum[f])}`})).join('')}</div><div class="eq">16 張貢獻圖的總和 ${fx(sum.reduce((a,b)=>a+b,0))} ＋ 偏差 ${fx(C.b3[k])} ＝ 分數 <b>${fx(T.z[k])}</b></div>`,'白色格子支持這個數字，黑色格子反對，中灰幾乎沒有影響。')}},
@@ -524,7 +562,7 @@ function render(keepOpen){
   if(focus&&focus!=='pad')$(focus)?.focus({preventScroll:true});
   paint($('thumb'),T.inp,1,false);const k=argmax(T.p);$('guess').innerHTML=empty?'<span class="cap">還沒載入模型</span>':`模型猜<b>${k}</b>${pct(T.p[k])}`;
   
-  const mine=!!TESTM;$('mchip').textContent=mine?'測試：'+TESTM.file:'測試：尚未載入模型';$('mchip').title=$('mchip').textContent;$('mchip').classList.toggle('mine',mine);$('resetmodel').hidden=!mine;
+  const mine=!!TESTM;$('mchip').textContent=mine?'測試：'+TESTM.file:'測試：尚未載入模型';$('mchip').title=$('mchip').textContent;$('mchip').classList.toggle('mine',mine);$('resetmodel').hidden=!mine;$('mchip').parentElement.hidden=s.id!=='test';
   $('bar').style.width=S.i/(STEPS.length-1)*100+'%';$('count').textContent=`${S.i} / ${STEPS.length-1}`;$('prev').disabled=S.i===0;$('next').disabled=S.i===STEPS.length-1}
 function go(i,push=true){stop();S.i=Math.max(0,Math.min(STEPS.length-1,i));if(push)try{history.replaceState(null,'','#'+STEPS[S.i].id)}catch(e){}rail();render();window.scrollTo(0,0)}
 const drawer=on=>{$('drawer').hidden=!on;if(on)$('drawerpad').append(pad);else render(true)};
@@ -535,13 +573,16 @@ const acts={
   other(){const i=SAMPLES.findIndex(s=>s.x===S.x),j=i<0?1:Math.floor(i/3)*3+(i+1)%3;setInput(SAMPLES[j].x,SAMPLES[j].y);render(true)},
   play(){if(timer)stop();else timer=setInterval(advance,170);render(true)},
   step(){stop();advance()},
-  play2(){if(timer)stop();else timer=setInterval(()=>{const i=(S.m2[0]*11+S.m2[1]+1)%121;S.m2=[Math.floor(i/11),i%11];render(true)},220);render(true)}};
+  play2(){if(timer){stop();return render(true)}if(S.m2st||S.m2[0]*11+S.m2[1]>=120){S.m2=[0,0];S.m2st=false}timer=setInterval(()=>{m2next();render(true)},70);render(true)},
+  step2(){stop();if(S.m2st){S.m2=[0,0];S.m2st=false}else m2next();render(true)},
+  stack2(){stop();S.m2=[10,10];S.m2st=true;S.m2anim=true;render(true)},
+  reset2(){stop();S.m2=[0,0];S.m2st=false;render(true)}};
 document.addEventListener('click',e=>{
   const hit=e.target.closest('canvas[data-hit]');
   if(hit){const r=hit.getBoundingClientRect(),n=+hit.dataset.n,x=Math.min(n-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*n))),y=Math.min(n-1,Math.max(0,Math.floor((e.clientY-r.top)/r.height*n))),cl=(v,m)=>Math.min(m,Math.max(0,v));
     const h=hit.dataset.hit;
     if(h==='hov')S.hov=[y,x];if(h==='cin')S.cell=[cl(y-1,25),cl(x-1,25)];if(h==='cout')S.cell=[y,x];if(h==='row')S.cell=[y,S.cell[1]];
-    if(h==='pin')S.pc=[cl(y>>1,12),cl(x>>1,12)];if(h==='pout')S.pc=[y,x];if(h==='c2')S.c2=[y,x];if(h==='m2'){stop();S.m2=[y,x]}return render(true)}
+    if(h==='pin')S.pc=[cl(y>>1,12),cl(x>>1,12)];if(h==='pout')S.pc=[y,x];if(h==='c2')S.c2=[y,x];if(h==='m2'){stop();S.m2=[y,x];S.m2st=false}return render(true)}
   const t=e.target.closest('[data-nav],[data-go],[data-k],[data-act],[data-sample],[data-hard],[data-preset]');if(!t)return;const d=t.dataset;
   if(d.nav!=null)return go(+d.nav);
   if(d.go)return go(STEPS.findIndex(s=>s.id===d.go));
