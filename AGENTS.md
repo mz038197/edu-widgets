@@ -10,7 +10,7 @@ Most pages start life as a Claude Artifact. The Artifact is the source of truth;
 - `source-artifact-version`: the Artifact version that was copied.
 - `source-artifact-sha256`: hash of the page body at copy time, so a hand edit shows up.
 
-To change such a page, change the Artifact, then sync it here with the `sync-to-edu` skill (Home Repo). The skill runs `tools/artifact_sync.py`:
+To change such a page, change the Artifact, then sync it here with the `sync-to-edu` skill (`.claude/skills/sync-to-edu/`). The skill runs `tools/artifact_sync.py`:
 
 - `python tools/artifact_sync.py list`: every page, its source Artifact, and its state.
 - `python tools/artifact_sync.py check <page>`: `clean`, or `edited` (exit 1) when someone changed the file here after the last sync.
